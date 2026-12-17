@@ -5,9 +5,9 @@ name: Go
 
 on:
   push:
-    branches: [ "riddler" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "riddler" ]
+    branches: [ "main" ]
 
 jobs:
 
