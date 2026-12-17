@@ -35,10 +35,10 @@ jobs:
 
         ssh -o StrictHostKeyChecking=no root@$SSH_SERVER << 'EOF'
           set -e
-          cd /usr/app/riddler/customer_management_service
+          cd /usr/app/riddler/gateway-service
           git stash
           git pull origin riddler
-          go build -o riddler-customer-management-service
-          pm2 restart riddler-customer-management-service || \
-          pm2 start riddler-customer-management-service --name riddler-customer-management-service
+          go build -o riddlers-gateway-service
+          pm2 restart riddlers-gateway-service || \
+          pm2 start riddlers-gateway-service --name riddlers-gateway-service
         EOF
