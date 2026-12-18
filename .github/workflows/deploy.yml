@@ -35,6 +35,7 @@ jobs:
 
         ssh -o StrictHostKeyChecking=no root@$SSH_SERVER << 'EOF'
           set -e
+          . ~/.bashrc
           cd /usr/app/riddler/ridler_gateway
           git stash
           git pull origin main
