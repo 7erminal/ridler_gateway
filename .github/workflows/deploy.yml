@@ -37,7 +37,7 @@ jobs:
           set -e
           cd /usr/app/riddler/ridler_gateway
           git stash
-          git pull origin riddler
+          git pull origin main
           go build -o riddlers-gateway-service
           pm2 restart riddlers-gateway-service || \
           pm2 start riddlers-gateway-service --name riddlers-gateway-service
