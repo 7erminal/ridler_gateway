@@ -36,10 +36,14 @@ jobs:
         ssh -o StrictHostKeyChecking=no root@$SSH_SERVER << 'EOF'
           set -e
           . ~/.bashrc
+          . ~/.bash_profile
+          export PATH=$PATH:/root/.npm-global/bin:/root/.local/bin:/usr/local/bin
           cd /usr/app/riddler/ridler_gateway
           git stash
           git pull origin main
           go build -o riddlers-gateway-service
+          echo "DEBUG: Looking for pm2..."
+          which pm2 || echo "pm2 not found in PATH"
           pm2 restart riddlers-gateway-service || \
           pm2 start riddlers-gateway-service --name riddlers-gateway-service
         EOF
